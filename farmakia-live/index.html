@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farmakia Live — medicine stock across Cyprus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="logo"><span class="logo-mark">+</span>Farmakia<span class="logo-accent">Live</span></div>
+      <nav class="city-select">
+        <label for="city">City</label>
+        <select id="city">
+          <option value="all">All Cyprus</option>
+          <option value="nicosia">Nicosia</option>
+          <option value="limassol">Limassol</option>
+          <option value="larnaca">Larnaca</option>
+          <option value="paphos">Paphos</option>
+          <option value="famagusta">Famagusta area</option>
+        </select>
+      </nav>
+      <button class="btn btn-primary" id="openReportModal">Report stock</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>Know which pharmacy actually has your medicine before you drive there.</h1>
+      <p class="hero-sub">Community-reported stock levels across Cyprus pharmacies, updated in real time. Logistics only — always confirm dosage with your pharmacist or doctor.</p>
+      <div class="search-row">
+        <input type="text" id="searchInput" placeholder="Search for a medicine, e.g. Ventolin, insulin, paracetamol...">
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="listings-header">
+      <span id="resultsCount">0 results</span>
+      <div class="filter-group">
+        <label class="onduty-filter">
+          <input type="checkbox" id="onDutyOnly">
+          On-duty (εφημερεύον) only
+        </label>
+        <select id="sortSelect">
+          <option value="updated">Most recently updated</option>
+          <option value="name">Medicine name A–Z</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid" id="stockGrid"></div>
+    <p class="empty-state" id="emptyState" hidden>No stock reports match that search yet. Be the first to report one below.</p>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      Farmakia Live shows community-reported stock only — it is not medical advice and is not affiliated with any pharmacy chain or the Ministry of Health. Always confirm availability and suitability with a pharmacist.
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Report medicine stock</h2>
+        <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+      </div>
+      <form id="reportForm">
+        <label>Medicine name
+          <input type="text" id="fMedicine" required placeholder="Ventolin inhaler">
+        </label>
+        <div class="form-row">
+          <label>Pharmacy name
+            <input type="text" id="fPharmacy" required placeholder="Farmakeio Papadopoulou">
+          </label>
+          <label>City
+            <select id="fCity">
+              <option value="nicosia">Nicosia</option>
+              <option value="limassol">Limassol</option>
+              <option value="larnaca">Larnaca</option>
+              <option value="paphos">Paphos</option>
+              <option value="famagusta">Famagusta area</option>
+            </select>
+          </label>
+        </div>
+        <label>Stock status
+          <select id="fStatus">
+            <option value="in">In stock</option>
+            <option value="low">Low stock</option>
+            <option value="out">Out of stock</option>
+          </select>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="fOnDuty">
+          This pharmacy is on duty (εφημερεύον) today
+        </label>
+        <label>Notes (optional)
+          <textarea id="fNotes" rows="2" placeholder="e.g. only the generic version, or expected restock Thursday"></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary btn-full">Submit report</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

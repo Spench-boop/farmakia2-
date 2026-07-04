@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SwapCy — student marketplace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="logo">Swap<span class="logo-accent">Cy</span></div>
+      <nav class="campus-select">
+        <label for="campus">Campus</label>
+        <select id="campus">
+          <option value="all">All Cyprus</option>
+          <option value="ucy">UCY, Nicosia</option>
+          <option value="uclan">UCLan, Larnaca</option>
+          <option value="cut">CUT, Limassol</option>
+          <option value="frederick">Frederick, Nicosia</option>
+        </select>
+      </nav>
+      <button class="btn btn-primary" id="openPostModal">+ Post an item</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>Buy, sell, and tutor — without scrolling five Facebook groups.</h1>
+      <p class="hero-sub">Textbooks, dorm gear, bikes, and tutoring, sorted by campus. Built for students in Cyprus.</p>
+      <div class="search-row">
+        <input type="text" id="searchInput" placeholder="Search for a textbook, a bike, a tutor...">
+        <div class="chip-row" id="categoryChips">
+          <button class="chip active" data-cat="all">All</button>
+          <button class="chip" data-cat="books">Books</button>
+          <button class="chip" data-cat="dorm">Dorm gear</button>
+          <button class="chip" data-cat="transport">Transport</button>
+          <button class="chip" data-cat="tutoring">Tutoring</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="listings-header">
+      <span id="resultsCount">0 listings</span>
+      <select id="sortSelect">
+        <option value="newest">Newest first</option>
+        <option value="price-low">Price: low to high</option>
+        <option value="price-high">Price: high to low</option>
+      </select>
+    </div>
+    <div class="grid" id="listingsGrid"></div>
+    <p class="empty-state" id="emptyState" hidden>No listings match that search. Try a different term, or be the first to post one.</p>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">Built by students, for students. Not affiliated with any university.</div>
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Post an item</h2>
+        <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+      </div>
+      <form id="postForm">
+        <label>Title
+          <input type="text" id="fTitle" required placeholder="Calculus textbook, 2nd edition">
+        </label>
+        <div class="form-row">
+          <label>Category
+            <select id="fCategory">
+              <option value="books">Books</option>
+              <option value="dorm">Dorm gear</option>
+              <option value="transport">Transport</option>
+              <option value="tutoring">Tutoring</option>
+            </select>
+          </label>
+          <label>Price (€)
+            <input type="number" id="fPrice" min="0" step="0.5" required placeholder="15">
+          </label>
+        </div>
+        <div class="form-row">
+          <label>Your name
+            <input type="text" id="fSeller" required placeholder="Maria">
+          </label>
+          <label>Campus
+            <select id="fCampus">
+              <option value="ucy">UCY, Nicosia</option>
+              <option value="uclan">UCLan, Larnaca</option>
+              <option value="cut">CUT, Limassol</option>
+              <option value="frederick">Frederick, Nicosia</option>
+            </select>
+          </label>
+        </div>
+        <label>Description
+          <textarea id="fDesc" rows="3" placeholder="Condition, pickup details, anything a buyer should know."></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary btn-full">Post listing</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
